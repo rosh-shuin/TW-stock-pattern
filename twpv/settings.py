@@ -2,22 +2,21 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = Path(os.environ.get("TWPV_DATA_DIR") or (Path.home() / "twpv-data"))
-RAW_DIR = DATA_DIR / "raw"
+DATA_DIR = Path(os.environ.get("TWPV_DATA_DIR") or ROOT / "data")
 PANEL_FILE = DATA_DIR / "panel.parquet"
 EVENTS_FILE = DATA_DIR / "events.parquet"
 DISPOSAL_FILE = DATA_DIR / "disposal.parquet"
 LIBRARY_FILE = ROOT / "library" / "patterns.json"
-REPORTS_DIR = ROOT / "reports"
-DOCS_DIR = ROOT / "docs"
+REPORT_FILE = ROOT / "reports" / "latest.md"
 
-BACKFILL_START = os.environ.get("TWPV_START", "2021-12-01")
-TWSE_INTERVAL = float(os.environ.get("TWPV_TWSE_INTERVAL", "2.5"))
-TPEX_INTERVAL = float(os.environ.get("TWPV_TPEX_INTERVAL", "2.0"))
+BACKFILL_START = "2021-12-01"
+TWSE_INTERVAL = 2.0
+TPEX_INTERVAL = 2.0
 HTTP_TIMEOUT = 60
 HTTP_RETRIES = 6
 READY_HOUR = 17
 TZ_OFFSET_HOURS = 8
+CAUGHT_UP_DAYS = 10
 
 SIGMA_WINDOW = 60
 SIGMA_MIN_OBS = 40
@@ -46,13 +45,13 @@ EXIT_SPAN = (2, 5)
 ENTRY_AGG_SPANS = (3, 5, 10, 20)
 EXIT_AGG_SPANS = (2, 3, 5)
 
-BEAM_WIDTH = int(os.environ.get("TWPV_BEAM", "150"))
-CHILDREN_PER_PARENT = int(os.environ.get("TWPV_CHILDREN", "15"))
-MAX_DEPTH = int(os.environ.get("TWPV_DEPTH", "4"))
+BEAM_WIDTH = 150
+CHILDREN_PER_PARENT = 15
+MAX_DEPTH = 4
 MIN_GAIN = 0.003
 ARCHIVE_SIZE = 5000
 MAX_JACCARD = 0.5
-HOLDOUT_CANDIDATES = int(os.environ.get("TWPV_CANDIDATES", "400"))
+HOLDOUT_CANDIDATES = 400
 MIN_TRAIN_OBS = 300
 MIN_TRAIN_DATES = 100
 MIN_HOLDOUT_OBS = 60
@@ -71,5 +70,3 @@ RETIRE_PROB = 0.2
 CONFIRM_MIN_DATES = 20
 WATCH_MISSES = 3
 KEEP_RUNS = 60
-REPORT_ROWS = 30
-HISTORY_DIR = DATA_DIR / "history"

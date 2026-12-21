@@ -11,34 +11,24 @@ _PERIOD = re.compile(r"(\d{2,3})/(\d{1,2})/(\d{1,2})\s*[～~]\s*(\d{2,3})/(\d{1,
 _LINK = re.compile(r"\(.*?\)\s*$")
 
 
+def text(value):
+    return _TAG.sub("", str(value if value is not None else "")).strip()
+
+
 def to_float(value):
-    if value is None:
-        return math.nan
-    if isinstance(value, (int, float)):
-        return float(value)
-    text = _TAG.sub("", str(value)).strip().replace(",", "")
-    if not text:
-        return math.nan
     try:
-        return float(text)
+        return float(text(value).replace(",", ""))
     except ValueError:
         return math.nan
 
 
-def to_int(value):
-    number = to_float(value)
-    return 0 if math.isnan(number) else int(round(number))
-
-
 def change_sign(value):
-    text = _TAG.sub("", str(value or "")).strip().upper()
-    if "X" in text:
-        return None
-    if "-" in text:
+    mark = text(value).upper()
+    if "X" in mark:
+        return math.nan
+    if "-" in mark:
         return -1.0
-    if "+" in text:
-        return 1.0
-    return 0.0
+    return 1.0 if "+" in mark else 0.0
 
 
 def roc_date(value):
@@ -58,13 +48,14 @@ def roc_period(value):
 
 
 def clean_name(value):
-    return _LINK.sub("", _TAG.sub("", str(value or ""))).strip()
+    return _LINK.sub("", text(value)).strip()
 
 
-def norm_field(value):
-    text = str(value or "").replace("<br>", "")
-    text = re.sub(r"\(.*?\)", "", text)
-    return re.sub(r"\s+", "", text)
+def field_map(fields):
+    def norm(name):
+        name = re.sub(r"\(.*?\)", "", str(name or "").replace("<br>", ""))
+        return re.sub(r"\s+", "", name)
+    return {norm(name): index for index, name in enumerate(fields or [])}
 
 
 def in_universe(code, name=""):
@@ -80,10 +71,10 @@ def slash(day):
 
 
 def parse_day(value):
-    if isinstance(value, date) and not isinstance(value, datetime):
-        return value
     if isinstance(value, datetime):
         return value.date()
+    if isinstance(value, date):
+        return value
     return datetime.strptime(str(value)[:10], "%Y-%m-%d").date()
 
 
@@ -91,12 +82,9 @@ def taipei_now():
     return datetime.now(timezone.utc) + timedelta(hours=settings.TZ_OFFSET_HOURS)
 
 
-def is_final(day, now=None):
-    now = now or taipei_now()
-    today = now.date()
-    if day < today:
-        return True
-    return day == today and now.hour >= settings.READY_HOUR
+def is_final(day):
+    now = taipei_now()
+    return day < now.date() or (day == now.date() and now.hour >= settings.READY_HOUR)
 
 
 def month_ranges(start, end):
@@ -105,7 +93,3 @@ def month_ranges(start, end):
         nxt = date(cursor.year + (cursor.month == 12), cursor.month % 12 + 1, 1)
         yield max(cursor, start), min(nxt - timedelta(days=1), end)
         cursor = nxt
-
-
-def field_map(fields):
-    return {norm_field(name): index for index, name in enumerate(fields or [])}

@@ -190,7 +190,3 @@ class FeatureBank:
 
 def describe(lids):
     return "；".join(info(lid)["label"] for lid in lids)
-
-
-def span_of(lids):
-    return max(info(lid)["span"] for lid in lids)
