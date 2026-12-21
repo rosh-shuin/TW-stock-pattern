@@ -1,4 +1,4 @@
-# 台股價量型態探勘（tw-pv-patterns）
+# TW-stock-pattern：台股價量型態探勘
 
 只用「價」與「量」，從台股上市、上櫃普通股中自動找出：
 
@@ -339,16 +339,37 @@ flowchart LR
 
 ### 需求
 
-- Windows self-hosted runner，PowerShell 7（`pwsh`）、git
-- Python 3.11 以上（numpy 2、pandas、pyarrow）
+- Windows self-hosted runner、git。workflow 用 `actions/setup-python` 安裝 Python 3.11，用內建的 Windows PowerShell 執行指令，不需要另外安裝 PowerShell 7。
 - 記憶體約 2 GB。以全市場規模的合成資料（1,850 檔 × 1,215 日）實測：進場探勘約 53 秒、出場約 10 秒，峰值記憶體約 1.4 GB；含陰性對照約為兩倍時間
 
 ### 設定
 
-1. 建立 GitHub repo，放入本專案。
-2. Settings → Actions → General → Workflow permissions 選 **Read and write permissions**（workflow 需要提交報告）。
-3. Settings → Secrets and variables → Actions → Variables 新增 `TWPV_DATA_DIR`，例如 `D:\twpv-data`。未設定時預設為 runner 使用者家目錄下的 `twpv-data`；runner 以 Windows 服務執行時建議一定要設定。
-4. Settings → Pages → Deploy from a branch → `main` / `/docs`。
+1. 建立 **private** repo。GitHub 建議 self-hosted runner 只搭配 private repo，避免公開 repo 的 fork 透過 pull request 在你的電腦上執行程式。
+2. 為這個 repo 註冊 runner。repo 層級的 runner 只服務一個 repo，已經服務其他 repo 的 runner 不能共用；同一台電腦可以另開一個資料夾再裝一個。做法與現有的選股機器人 runner 相同：
+
+   ```cmd
+   mkdir C:\runners\pattern
+   ```
+
+   repo → Settings → Actions → Runners → New self-hosted runner → Windows，依頁面指示在 `C:\runners\pattern` 下載並執行 `config.cmd`，再用排程工作開機自動啟動：
+
+   ```powershell
+   $action    = New-ScheduledTaskAction -Execute "cmd.exe" `
+                  -Argument '/c "cd /d C:\runners\pattern\actions-runner && run.cmd"' `
+                  -WorkingDirectory "C:\runners\pattern\actions-runner"
+   $trigger   = New-ScheduledTaskTrigger -AtStartup
+   $settings  = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 `
+                  -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
+   $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -RunLevel Highest
+   Register-ScheduledTask -TaskName "GitHub Runner Pattern" `
+     -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Force
+   Start-ScheduledTask -TaskName "GitHub Runner Pattern"
+   ```
+
+   確認 runner 狀態為 **Idle**。
+3. Settings → Secrets and variables → Actions → Variables 新增 `TWPV_DATA_DIR`，例如 `C:\runners\twpv-data`。runner 以 SYSTEM 身分執行時，家目錄在系統資料夾內，不設定會把資料寫到那裡。
+4. Workflow permissions 不用改：workflow 檔已宣告 `permissions: contents: write`。
+5. 報告直接看 repo 裡的 `reports/latest.md`。GitHub Pages 在免費方案只能用於 public repo；若有 GitHub Pro，可到 Settings → Pages → Deploy from a branch → `main` / `/docs` 開啟。
 
 ### 第一次：回補五年資料
 
@@ -396,7 +417,7 @@ python -m twpv selftest
 ## 12. 目錄結構
 
 ```
-tw-pv-patterns/
+TW-stock-pattern/
 ├── .github/
 │   └── workflows/
 │       ├── daily.yml          每日：收集、探勘、追蹤、報告、提交
