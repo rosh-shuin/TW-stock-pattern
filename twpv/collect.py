@@ -35,20 +35,20 @@ def _twse(src, day, events_today, frame):
     parts = []
     single = src.block_single(day)
     if _ok(single, twse_state, "BFIAUU", day):
-        parts.append(parse_shares(single, "成交股數"))
+        parts.append(parse_shares(single, "成交股數", label="BFIAUU"))
     baskets = src.basket_list(day)
     if _ok(baskets, twse_state, "BFIAUU basket", day):
         for item in parse_baskets(baskets):
             detail = src.basket_detail(day, item)
             if _ok(detail, twse_state, "BFIAUU basket detail", day):
-                parts.append(parse_shares(detail, "成交量"))
+                parts.append(parse_shares(detail, "成交量", label="BFIAUU 組合明細"))
     fixed = src.fixed_price(day)
     if _ok(fixed, twse_state, "BFT41U", day):
-        parts.append(parse_shares(fixed, "成交數量", "成交筆數", 1000.0))
+        parts.append(parse_shares(fixed, "成交數量", "成交筆數", 1000.0, label="BFT41U"))
     for label, fetch in (("TWT53U", src.odd_after), ("TWTC7U", src.odd_intraday)):
         obj = fetch(day)
         if _ok(obj, twse_state, label, day):
-            parts.append(parse_shares(obj, "成交股數", "成交筆數"))
+            parts.append(parse_shares(obj, "成交股數", "成交筆數", label=label))
     parts = [part for part in parts if not part.empty]
     removed = pd.concat(parts).groupby("code").sum() if parts else pd.DataFrame(columns=["shares", "n"])
     frame = frame.join(removed, on="code")

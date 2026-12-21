@@ -28,9 +28,7 @@ def main(argv=None):
     finished = stopped is None or stopped.get("day") == str(today)
     if panel.empty or (today - panel["date"].max().date()).days > settings.CAUGHT_UP_DAYS:
         report.write(panel, stopped)
-        if stopped and stopped["kind"] == "budget":
-            return CONTINUE
-        return 0 if finished else 1
+        return _exit_code(stopped, finished)
     disposals = store.load_disposals()
     grid = Grid(panel, disposals)
     library = lib.load()
@@ -44,4 +42,10 @@ def main(argv=None):
     lib.save(library)
     report.write(panel, None if finished else stopped, library, matches, grid, disposals)
     print(f"report written for {grid.dates[-1]}")
-    return 0
+    return _exit_code(stopped, finished)
+
+
+def _exit_code(stopped, finished):
+    if stopped and stopped["kind"] == "budget":
+        return CONTINUE
+    return 0 if finished else 1

@@ -1,5 +1,6 @@
 import pandas as pd
 
+from .fetch import FetchError
 from .store import DISPOSAL_COLUMNS, EVENT_COLUMNS
 from .util import (change_sign, clean_name, field_map, in_universe, month_ranges, roc_date, roc_period, slash,
                    text, to_float, ymd)
@@ -30,15 +31,36 @@ def _tables(obj):
         yield field_map(table.get("fields")), table.get("data") or []
 
 
+class FormatError(FetchError):
+    pass
+
+
+def _matching(obj, label, ident, need=()):
+    found = False
+    for f, data in _tables(obj):
+        if all(key in f for key in ident):
+            missing = [key for key in need if key not in f]
+            if missing:
+                raise FormatError(f"{label} 缺少欄位：{'、'.join(missing)}")
+            found = True
+            yield f, data
+    if not found and any(data for _, data in _tables(obj)):
+        raise FormatError(f"{label} 找不到預期的表格")
+
+
 def _code(row, f, key):
     return str(row[f[key]]).strip()
 
 
+MI_FIELDS = ("證券名稱", "成交股數", "成交筆數", "開盤價", "最高價", "最低價", "漲跌", "漲跌價差", "最後揭示買價",
+             "最後揭示買量", "最後揭示賣價", "最後揭示賣量")
+OTC_FIELDS = ("名稱", "開盤", "最高", "最低", "漲跌", "成交股數", "成交筆數", "最後買價", "最後買量", "最後賣價",
+              "最後賣量", "次日漲停價", "次日跌停價")
+
+
 def parse_mi_index(obj):
     out = []
-    for f, data in _tables(obj):
-        if "證券代號" not in f or "收盤價" not in f:
-            continue
+    for f, data in _matching(obj, "MI_INDEX", ("證券代號", "收盤價"), MI_FIELDS):
         for row in data:
             code, name = _code(row, f, "證券代號"), clean_name(row[f["證券名稱"]])
             if in_universe(code, name):
@@ -52,11 +74,9 @@ def parse_mi_index(obj):
     return pd.DataFrame(out)
 
 
-def parse_shares(obj, share_key, count_key=None, scale=1.0):
+def parse_shares(obj, share_key, count_key=None, scale=1.0, label="TWSE"):
     rows = []
-    for f, data in _tables(obj):
-        if "證券代號" not in f or share_key not in f:
-            continue
+    for f, data in _matching(obj, label, ("證券代號", share_key), (count_key,) if count_key else ()):
         for row in data:
             code = _code(row, f, "證券代號")
             if in_universe(code):
@@ -68,9 +88,9 @@ def parse_shares(obj, share_key, count_key=None, scale=1.0):
 
 def parse_baskets(obj):
     out = []
-    for f, data in _tables(obj):
-        key = f.get("資料內容")
-        for row in data if key is not None else []:
+    for f, data in _matching(obj, "BFIAUU 組合", ("資料內容",)):
+        key = f["資料內容"]
+        for row in data:
             item = row[key] if len(row) > key else None
             if isinstance(item, dict) and item.get("buyNo"):
                 out.append({"sub": item.get("sub"), "stockType": item.get("stockType"), "buyNo": item.get("buyNo")})
@@ -79,9 +99,7 @@ def parse_baskets(obj):
 
 def parse_otc(obj):
     out = []
-    for f, data in _tables(obj):
-        if "代號" not in f or "收盤" not in f:
-            continue
+    for f, data in _matching(obj, "TPEx otc", ("代號", "收盤"), OTC_FIELDS):
         for row in data:
             code, name = _code(row, f, "代號"), clean_name(row[f["名稱"]])
             if not in_universe(code, name):
@@ -100,9 +118,7 @@ def parse_otc(obj):
 
 def parse_events(obj, date_key, ref_key):
     out = []
-    for f, data in _tables(obj):
-        if "股票代號" not in f or date_key not in f:
-            continue
+    for f, data in _matching(obj, f"除權息/減資（{date_key}）", ("股票代號", date_key), (ref_key,)):
         for row in data:
             code, day, ref = _code(row, f, "股票代號"), roc_date(row[f[date_key]]), to_float(row[f[ref_key]])
             if day and in_universe(code) and ref > 0:
@@ -112,11 +128,11 @@ def parse_events(obj, date_key, ref_key):
 
 def parse_disposals(obj, market):
     out = []
-    for f, data in _tables(obj):
+    for f, data in _matching(obj, f"{market} 處置", ("證券代號",), ("證券名稱", "公布日期", "處置措施")):
         period = f.get("處置起訖時間", f.get("處置起迄時間"))
         reason = f.get("處置原因", f.get("處置條件"))
-        if "證券代號" not in f or period is None:
-            continue
+        if period is None:
+            raise FormatError(f"{market} 處置 缺少欄位：處置起訖時間")
         for row in data:
             code, name = _code(row, f, "證券代號"), clean_name(row[f["證券名稱"]])
             start, end = roc_period(row[period])
