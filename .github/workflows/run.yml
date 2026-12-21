@@ -39,7 +39,7 @@ jobs:
       - id: run
         run: |
           set +e
-          python -m twpv --max-minutes 300
+          python -u -m twpv --max-minutes 300
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache/save@v4
