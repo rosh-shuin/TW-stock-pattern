@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "runs": [
   {
    "date": "2026-12-21",
@@ -141,6 +141,53 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-24",
+   "summary": {
+    "entry": {
+     "official": 0,
+     "watch": 0,
+     "candidates": 400,
+     "train_range": [
+      "2022-04-06",
+      "2024-09-05"
+     ],
+     "holdout_range": [
+      "2025-03-13",
+      "2026-07-01"
+     ],
+     "train_base": 0.3852962736652409,
+     "holdout_base": 0.3241786029907164,
+     "null": {
+      "official": 0,
+      "watch": 10,
+      "candidates": 400,
+      "seed": 20261221
+     }
+    },
+    "exit": {
+     "official": 0,
+     "watch": 3,
+     "candidates": 400,
+     "train_range": [
+      "2022-04-06",
+      "2024-11-05"
+     ],
+     "holdout_range": [
+      "2025-05-09",
+      "2026-09-24"
+     ],
+     "train_base": 0.3317846225155331,
+     "holdout_base": 0.3468938896310456,
+     "null": {
+      "official": 0,
+      "watch": 0,
+      "candidates": 400,
+      "seed": 20261221
+     }
+    }
+   }
   }
  ],
  "patterns": [
@@ -190,10 +237,10 @@
      "hi": 0.6475886436658782,
      "p_above_half": 0.5973355114604934
     },
-    "as_of": "2026-12-23"
+    "as_of": "2026-12-24"
    },
    "latest": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "class": "watch",
     "train": {
      "n": 320.0,
@@ -217,7 +264,7 @@
      "wilson_hi": 0.6024394166734349
     }
    },
-   "last_discovery": "2026-12-23",
+   "last_discovery": "2026-12-24",
    "missed_runs": 0
   },
   {
@@ -257,7 +304,7 @@
    "live": {
     "dates_resolved": 26,
     "outcomes": 70,
-    "occurrences": 75,
+    "occurrences": 77,
     "date_win_mean": 0.5311355309990736,
     "posterior": {
      "mean": 0.5209892894977617,
@@ -265,10 +312,10 @@
      "hi": 0.6279752785967487,
      "p_above_half": 0.6265494020739106
     },
-    "as_of": "2026-12-23"
+    "as_of": "2026-12-24"
    },
    "latest": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "class": "watch",
     "train": {
      "n": 303.0,
@@ -292,7 +339,7 @@
      "wilson_hi": 0.5637755284427749
     }
    },
-   "last_discovery": "2026-12-23",
+   "last_discovery": "2026-12-24",
    "missed_runs": 0
   },
   {
@@ -333,7 +380,7 @@
    "live": {
     "dates_resolved": 12,
     "outcomes": 12,
-    "occurrences": 13,
+    "occurrences": 14,
     "date_win_mean": 0.25,
     "posterior": {
      "mean": 0.43404634581105167,
@@ -341,10 +388,10 @@
      "hi": 0.5555860378913227,
      "p_above_half": 0.1860193310013544
     },
-    "as_of": "2026-12-23"
+    "as_of": "2026-12-24"
    },
    "latest": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "class": "watch",
     "train": {
      "n": 398.0,
@@ -368,9 +415,9 @@
      "wilson_hi": 0.5814382987797737
     }
    },
-   "last_discovery": "2026-12-23",
+   "last_discovery": "2026-12-24",
    "missed_runs": 0
   }
  ],
- "live_as_of": "2026-12-23"
+ "live_as_of": "2026-12-24"
 }
