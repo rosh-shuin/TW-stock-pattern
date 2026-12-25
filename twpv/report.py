@@ -96,6 +96,30 @@ def _patterns(entries, matches):
     return "\n".join(lines) + "\n"
 
 
+def _horizons(entries, matches, kind):
+    rows = [entry for entry in entries if matches.get(entry["id"]) and (entry.get("horizon") or {}).get("n")]
+    if not rows:
+        return ""
+    rows.sort(key=lambda e: (ORDER[e["status"]], -_margin(e)))
+    rows = rows[:TOP_PATTERNS]
+    risk = "10 日內最大跌幅" if kind == "entry" else "10 日內最大反彈"
+    lines = [f"| 編號 | 3 日 | 5 日 | 10 日（同日基準） | {risk}（最差 10%） | 樣本 |", "|---|---|---|---|---|---|"]
+    for entry in rows:
+        h = entry["horizon"]
+        ret = h.get("ret", {})
+        lines.append(f"| {short_id(entry['id'])} | {_signed(ret.get('3'))} | {_signed(ret.get('5'))} | "
+                     f"{_signed(ret.get('10'))}（{_signed(h.get('base_median'))}） | "
+                     f"{_signed(h.get('adverse_median'))}（{_signed(h.get('adverse_tail'))}） | {h['n']} |")
+    note = (f"數字為中位數，從 {rows[0]['horizon']['from']} 起算；已扣來回成本 {100 * settings.ROUND_TRIP_COST:.3f}%（手續費以牌告價計）。"
+            if kind == "entry" else
+            f"數字為出場訊號後的股價變動中位數（負值代表出場避開了下跌），從 {rows[0]['horizon']['from']} 起算。")
+    return "\n".join(lines) + "\n\n" + note + "\n"
+
+
+def _signed(value):
+    return "—" if value is None or (isinstance(value, float) and math.isnan(value)) else f"{100 * value:+.1f}%"
+
+
 def write(panel, stopped, library=None, matches=None, grid=None, disposals=None):
     parts = []
     if grid is not None:
@@ -119,6 +143,10 @@ def write(panel, stopped, library=None, matches=None, grid=None, disposals=None)
             if detail:
                 parts.append(f"### 型態明細（依驗證期下界排序，最多 {TOP_PATTERNS} 個）\n")
                 parts.append(detail)
+                moves = _horizons(chosen, matches, kind)
+                if moves:
+                    parts.append("### 短期報酬與風險（同上型態）\n")
+                    parts.append(moves)
         counts = Counter((e["kind"], e["status"]) for e in library.get("patterns", []))
         summary = "；".join(f"{'進場' if kind == 'entry' else '出場'} 正式 {counts[(kind, 'confirmed')]}、試用期 "
                            f"{counts[(kind, 'probation')]}、觀察 {counts[(kind, 'watch')]}、淘汰 {counts[(kind, 'retired')]}"
