@@ -68,6 +68,7 @@ def merge(library, results, run_day):
         "summary": {kind: {"official": len(result.get("official", [])), "watch": len(result.get("watch", [])),
                            "candidates": result.get("candidates"), "breakeven": result.get("breakeven"), "train_range": result.get("train_range"),
                            "holdout_range": result.get("holdout_range"), "train_base": result.get("train_base"),
+                           "holdout_check": result.get("holdout_check"),
                            "holdout_base": result.get("holdout_base"), "null": result.get("null")}
                     for kind, result in results.items()},
     })

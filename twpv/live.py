@@ -72,6 +72,7 @@ def update(grid, library, today=None):
             entry["status"] = "confirmed"
             entry["confirmed_on"] = str(today)
         hit_cols = np.nonzero(mask[last])[0]
+        entry["today"] = {"date": str(today), "stocks": [str(grid.codes[j]) for j in hit_cols]}
         matches[entry["id"]] = [
             {"code": str(grid.codes[j]), "name": grid.names.get(str(grid.codes[j]), ""),
              "market": grid.markets.get(str(grid.codes[j]), ""), "close": float(grid.close[last, j]),

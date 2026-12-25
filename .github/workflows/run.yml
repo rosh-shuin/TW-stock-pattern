@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "31 9 * * 1-5"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "沒有新交易日也重新探勘"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["twpv/**", "requirements.txt", ".github/workflows/run.yml"]
@@ -39,7 +44,7 @@ jobs:
       - id: run
         run: |
           set +e
-          python -u -m twpv --max-minutes 300
+          python -u -m twpv --max-minutes 300 ${{ inputs.force && '--force' || '' }}
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache/save@v4

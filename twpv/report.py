@@ -8,6 +8,8 @@ from .util import parse_day
 STATUS = {"confirmed": "正式", "probation": "試用期", "watch": "觀察"}
 ORDER = {"confirmed": 0, "probation": 1, "watch": 2}
 LISTED = ("confirmed", "probation")
+TOP_STOCKS = 30
+TOP_PATTERNS = 20
 MARKET = {"TSE": "上市", "OTC": "上櫃"}
 TITLES = {"entry": "進場型態（勝率 = 先漲 2 單位、才跌 1 單位的比例；1 單位 = 4 倍日波動）",
           "exit": "出場型態（勝率 = 先跌 1 單位、才漲 0.5 單位的比例）"}
@@ -47,11 +49,39 @@ def _disposals(disposals, day):
     return "\n".join(lines) + "\n"
 
 
+def _margin(entry):
+    return entry["holdout"].get("margin_lo") or 0.0
+
+
+def _stocks(entries, matches):
+    by_stock = {}
+    for entry in entries:
+        for m in matches.get(entry["id"], []):
+            rec = by_stock.setdefault(m["code"], {"m": m, "n": 0, "best": entry})
+            rec["n"] += 1
+            if _margin(entry) > _margin(rec["best"]):
+                rec["best"] = entry
+    if not by_stock:
+        return "今天沒有股票符合任何型態。\n"
+    rows = sorted(by_stock.values(), key=lambda r: (-r["n"], -_margin(r["best"])))
+    lines = ["| 股票 | 符合型態數 | 最強型態 | 驗證期勝率（基準） |", "|---|---|---|---|"]
+    for r in rows[:TOP_STOCKS]:
+        m, best = r["m"], r["best"]
+        name = f"{m['code']} {m['name']}" + ("（處置中）" if m["disposal"] else "")
+        lines.append(f"| {name} | {r['n']} | {short_id(best['id'])} | {_pct(best['holdout'].get('p'))}"
+                     f"（{_pct(best['holdout'].get('q'))}） |")
+    if len(rows) > TOP_STOCKS:
+        lines.append(f"\n另有 {len(rows) - TOP_STOCKS} 檔未列出。")
+    return "\n".join(lines) + "\n"
+
+
 def _patterns(entries, matches):
     rows = [entry for entry in entries if matches.get(entry["id"])]
     if not rows:
-        return "今天沒有股票符合任何型態。\n"
-    rows.sort(key=lambda e: (ORDER[e["status"]], -(e["holdout"].get("margin_lo") or 0)))
+        return ""
+    rows.sort(key=lambda e: (ORDER[e["status"]], -_margin(e)))
+    hidden = max(0, len(rows) - TOP_PATTERNS)
+    rows = rows[:TOP_PATTERNS]
     lines = ["| 編號 | 狀態 | 條件 | 驗證期勝率（基準） | 追蹤期勝率（基準，日數） | 今日符合 |", "|---|---|---|---|---|---|"]
     for entry in rows:
         hold, live = entry["holdout"], entry.get("live") or {}
@@ -61,6 +91,8 @@ def _patterns(entries, matches):
         stocks = "、".join(f"{m['code']} {m['name']}" + ("（處置中）" if m["disposal"] else "") for m in matches[entry["id"]])
         lines.append(f"| {short_id(entry['id'])} | {STATUS[entry['status']]} | {entry['text']} | "
                      f"{_pct(hold.get('p'))}（{_pct(hold.get('q'))}） | {tracked} | {stocks} |")
+    if hidden:
+        lines.append(f"\n另有 {hidden} 個型態今天也有符合，依驗證期下界排序未列出；完整清單見 `library/patterns.json` 的 `today` 欄位。")
     return "\n".join(lines) + "\n"
 
 
@@ -80,7 +112,13 @@ def write(panel, stopped, library=None, matches=None, grid=None, disposals=None)
         for kind in ("entry", "exit"):
             parts.append(f"## {TITLES[kind]}\n")
             parts.append(RULE.format(be=_pct(settings.BREAKEVEN[kind])) + "\n")
-            parts.append(_patterns([e for e in active if e["kind"] == kind], matches))
+            chosen = [e for e in active if e["kind"] == kind]
+            parts.append("### 今日符合的股票\n")
+            parts.append(_stocks(chosen, matches))
+            detail = _patterns(chosen, matches)
+            if detail:
+                parts.append(f"### 型態明細（依驗證期下界排序，最多 {TOP_PATTERNS} 個）\n")
+                parts.append(detail)
         counts = Counter((e["kind"], e["status"]) for e in library.get("patterns", []))
         summary = "；".join(f"{'進場' if kind == 'entry' else '出場'} 正式 {counts[(kind, 'confirmed')]}、試用期 "
                            f"{counts[(kind, 'probation')]}、觀察 {counts[(kind, 'watch')]}、淘汰 {counts[(kind, 'retired')]}"
@@ -95,6 +133,15 @@ def write(panel, stopped, library=None, matches=None, grid=None, disposals=None)
                              for k, v in (run.get("summary") or {}).items())
             parts.append(f"最近一次探勘：{run.get('date')}（400 個候選）：{found}。"
                          f"陰性對照（同一天內打亂標籤）：{null}；通過數應為 0。\n")
+            checks = []
+            for k, v in (run.get("summary") or {}).items():
+                c = v.get("holdout_check")
+                if c:
+                    checks.append(f"{'進場' if k == 'entry' else '出場'} {c['tested']} 個候選中，驗證期勝率高於同期基準 "
+                                  f"{c['above_base']} 個、高於損益兩平 {c['above_breakeven']} 個、兩者皆高 {c['above_both']} 個、"
+                                  f"兩項 p 值皆 < 0.05 {c['nominal']} 個")
+            if checks:
+                parts.append("驗證期概況：" + "；".join(checks) + "。\n")
         parts.append("驗證期：找型態時沒用到、隔開 120 個交易日後的資料；追蹤期：驗證期之後的資料，"
                      "包含型態被找到之後才出現的訊號。括號內為同期、同母體的基準勝率。\n")
     settings.REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)

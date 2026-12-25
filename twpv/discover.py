@@ -115,6 +115,12 @@ def run_kind(grid, kind, y=None, null_seed=None, log=print):
         ok = stats is not None and stats["n"] >= settings.MIN_HOLDOUT_OBS and stats["dates"] >= settings.MIN_HOLDOUT_DATES
         pvals.append(stats["pval"] if ok else 1.0)
     passed = benjamini_hochberg(pvals, settings.FDR_Q)
+    tested = [s for s in hold_stats
+              if s is not None and s["n"] >= settings.MIN_HOLDOUT_OBS and s["dates"] >= settings.MIN_HOLDOUT_DATES]
+    check = {"tested": len(tested), "above_base": sum(s["p"] > s["q"] for s in tested),
+             "above_breakeven": sum(s["p"] > breakeven for s in tested),
+             "above_both": sum(s["p"] > max(s["q"], breakeven) for s in tested),
+             "nominal": sum(s["pval"] < settings.WATCH_P for s in tested)}
     official, watch = [], []
     for (key, record, span), pattern, stats, bh in zip(chosen, patterns, hold_stats, passed):
         if stats is None or stats["n"] < settings.MIN_HOLDOUT_OBS or stats["dates"] < settings.MIN_HOLDOUT_DATES:
@@ -146,6 +152,7 @@ def run_kind(grid, kind, y=None, null_seed=None, log=print):
         "train_base": float(train.y.mean()),
         "holdout_base": float(holdout.y.mean()),
         "candidates": len(patterns),
+        "holdout_check": check,
         "official": official,
         "watch": watch,
     }
