@@ -59,7 +59,7 @@ def _literal_words(bank, index, ids, log):
     return words
 
 
-def _holdout_stats(bank, index, patterns, grid):
+def _holdout_stats(bank, index, patterns, grid, threshold):
     needed = sorted({lid for pattern in patterns for lid in pattern})
     packed = {lid: index.gather_pack(bank.matrix(lid)) for lid in needed}
     base = index.baseline[index.date_of_obs]
@@ -72,17 +72,20 @@ def _holdout_stats(bank, index, patterns, grid):
         if not hit.any():
             results.append(None)
             continue
-        stats = two_way(index.y[hit], base[hit], index.date_of_obs[hit], index.s[hit])
+        stats = two_way(index.y[hit], base[hit], index.date_of_obs[hit], index.s[hit], threshold)
         lo, hi = wilson(stats["p"] * stats["n"], stats["n"])
         stats["wilson_lo"], stats["wilson_hi"] = lo, hi
         stats["ci_lo"] = stats["p"] - 1.96 * stats["se_p"]
         stats["ci_hi"] = stats["p"] + 1.96 * stats["se_p"]
+        stats["edge_lo"] = (stats["p"] - stats["q"]) - 1.96 * stats["se_e"]
+        stats["margin_lo"] = min(stats["ci_lo"] - threshold, stats["edge_lo"])
         results.append(stats)
     return results
 
 
 def run_kind(grid, kind, y=None, null_seed=None, log=print):
     pop = population(grid, kind)
+    breakeven = settings.BREAKEVEN[kind]
     y = labels_for(grid, kind) if y is None else y
     usable = pop & np.isfinite(y)
     cap = settings.ENTRY_CAP if kind == "entry" else settings.EXIT_CAP
@@ -98,7 +101,7 @@ def run_kind(grid, kind, y=None, null_seed=None, log=print):
     log(f"[{kind}{' null' if null_seed is not None else ''}] train obs {train.n}, dates {len(train.dates)}, base rate {train.y.mean():.3f}")
     words = _literal_words(bank, train, ids, log)
     span_range = settings.ENTRY_SPAN if kind == "entry" else settings.EXIT_SPAN
-    search = BeamSearch(train, ids, words, metas, span_range, log)
+    search = BeamSearch(train, ids, words, metas, span_range, breakeven, log)
     archive = search.run()
     chosen = search.candidates(archive, settings.HOLDOUT_CANDIDATES)
     del words
@@ -106,7 +109,7 @@ def run_kind(grid, kind, y=None, null_seed=None, log=print):
     holdout = BitIndex(hold_mask, y)
     tag = f"{kind}{' null' if null_seed is not None else ''}"
     log(f"[{tag}] holdout obs {holdout.n}, dates {len(holdout.dates)}, base rate {holdout.y.mean():.3f}, candidates {len(patterns)}")
-    hold_stats = _holdout_stats(bank, holdout, patterns, grid)
+    hold_stats = _holdout_stats(bank, holdout, patterns, grid, breakeven)
     pvals = []
     for stats in hold_stats:
         ok = stats is not None and stats["n"] >= settings.MIN_HOLDOUT_OBS and stats["dates"] >= settings.MIN_HOLDOUT_DATES
@@ -116,7 +119,9 @@ def run_kind(grid, kind, y=None, null_seed=None, log=print):
     for (key, record, span), pattern, stats, bh in zip(chosen, patterns, hold_stats, passed):
         if stats is None or stats["n"] < settings.MIN_HOLDOUT_OBS or stats["dates"] < settings.MIN_HOLDOUT_DATES:
             continue
-        if record["p"] <= 0.5 or stats["p"] <= 0.5:
+        if min(record["p"], stats["p"]) <= breakeven or record["p"] <= record["q"] or stats["p"] <= stats["q"]:
+            continue
+        if not bh and stats["pval"] >= settings.WATCH_P:
             continue
         item = {
             "id": ("E:" if kind == "entry" else "X:") + "&".join(sorted(pattern)),
@@ -124,15 +129,17 @@ def run_kind(grid, kind, y=None, null_seed=None, log=print):
             "literals": sorted(pattern),
             "text": describe(sorted(pattern, key=lambda lid: (info(lid)["span"], lid))),
             "span": int(span),
-            "train": {key_: record[key_] for key_ in ("n", "p", "q", "dates", "lb_p")},
+            "train": {key_: record[key_] for key_ in ("n", "p", "q", "dates", "lb_p", "lb_e", "score")},
             "holdout": {key_: stats[key_] for key_ in ("n", "p", "q", "dates", "stocks", "se_p", "se_e", "pval",
-                                                         "ci_lo", "ci_hi", "wilson_lo", "wilson_hi")},
+                                                         "pval_p", "pval_e", "ci_lo", "ci_hi", "edge_lo",
+                                                         "margin_lo", "wilson_lo", "wilson_hi")},
         }
         (official if bh else watch).append(item)
-    official.sort(key=lambda item: -item["holdout"]["ci_lo"])
-    watch.sort(key=lambda item: -item["holdout"]["p"])
+    official.sort(key=lambda item: -item["holdout"]["margin_lo"])
+    watch.sort(key=lambda item: -item["holdout"]["margin_lo"])
     return {
         "kind": kind,
+        "breakeven": breakeven,
         "train_range": [grid.date_str(train_rows[0]), grid.date_str(train_rows[1] - 1)],
         "holdout_range": [grid.date_str(hold_rows[0]), grid.date_str(hold_rows[1] - 1)],
         "live_start": grid.date_str(min(hold_rows[1], grid.T - 1)),

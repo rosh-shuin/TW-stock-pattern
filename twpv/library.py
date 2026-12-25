@@ -7,7 +7,11 @@ ACTIVE = ("confirmed", "probation", "watch")
 
 
 def load(path=None):
-    return store.load_json(path or settings.LIBRARY_FILE, {"updated": None, "runs": [], "patterns": []})
+    return store.load_json(path or settings.LIBRARY_FILE, empty())
+
+
+def empty():
+    return {"criterion": settings.CRITERION, "updated": None, "runs": [], "patterns": []}
 
 
 def save(library, path=None):
@@ -62,9 +66,10 @@ def merge(library, results, run_day):
     runs.append({
         "date": str(run_day),
         "summary": {kind: {"official": len(result.get("official", [])), "watch": len(result.get("watch", [])),
-                           "candidates": result.get("candidates"), "train_range": result.get("train_range"),
+                           "candidates": result.get("candidates"), "breakeven": result.get("breakeven"), "train_range": result.get("train_range"),
                            "holdout_range": result.get("holdout_range"), "train_base": result.get("train_base"),
                            "holdout_base": result.get("holdout_base"), "null": result.get("null")}
                     for kind, result in results.items()},
     })
-    return {"updated": str(run_day), "runs": runs[-settings.KEEP_RUNS:], "patterns": sorted(patterns.values(), key=lambda e: e["id"])}
+    return {"criterion": settings.CRITERION, "updated": str(run_day), "runs": runs[-settings.KEEP_RUNS:],
+            "patterns": sorted(patterns.values(), key=lambda e: e["id"])}

@@ -32,8 +32,12 @@ def main(argv=None):
     disposals = store.load_disposals()
     grid = Grid(panel, disposals)
     library = lib.load()
+    force = args.force
+    if library.get("criterion") != settings.CRITERION:
+        print(f"criterion changed {library.get('criterion')} -> {settings.CRITERION}: rebuilding the library")
+        library, force = lib.empty(), True
     last_run = (library.get("runs") or [{}])[-1].get("date")
-    if args.force or last_run != str(grid.dates[-1]):
+    if force or last_run != str(grid.dates[-1]):
         try:
             library = lib.merge(library, discover_all(grid), str(grid.dates[-1]))
         except InsufficientData as exc:

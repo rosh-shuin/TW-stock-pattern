@@ -28,7 +28,7 @@ def clustered_batch(c, w, b, z):
             "lb_p": p - z * se_p, "lb_e": (p - q) - z * se_e}
 
 
-def two_way(y, base, date_id, stock_id):
+def two_way(y, base, date_id, stock_id, threshold=0.5):
     n = len(y)
     if n == 0:
         return None
@@ -44,7 +44,7 @@ def two_way(y, base, date_id, stock_id):
         var = (v_date + v_stock - v_obs) / n ** 2
         var = max(var, v_date / n ** 2, v_stock / n ** 2)
         out[f"se_{key}"] = math.sqrt(max(var, 0.0))
-    out["z_p"] = (p - 0.5) / out["se_p"] if out["se_p"] > 0 else 0.0
+    out["z_p"] = (p - threshold) / out["se_p"] if out["se_p"] > 0 else 0.0
     out["z_e"] = (p - q) / out["se_e"] if out["se_e"] > 0 else 0.0
     out["pval_p"] = normal_sf(out["z_p"])
     out["pval_e"] = normal_sf(out["z_e"])
@@ -78,9 +78,9 @@ def wilson(wins, n, z=1.96):
     return centre - half, centre + half
 
 
-def beta_summary(a, b):
+def beta_summary(a, b, threshold=0.5):
     mean = a / (a + b)
     var = a * b / ((a + b) ** 2 * (a + b + 1))
     sd = math.sqrt(var)
-    prob_above = normal_sf((0.5 - mean) / sd) if sd > 0 else float(mean > 0.5)
-    return {"mean": mean, "lo": max(0.0, mean - 1.645 * sd), "hi": min(1.0, mean + 1.645 * sd), "p_above_half": prob_above}
+    prob_above = normal_sf((threshold - mean) / sd) if sd > 0 else float(mean > threshold)
+    return {"mean": mean, "lo": max(0.0, mean - 1.645 * sd), "hi": min(1.0, mean + 1.645 * sd), "p_above": prob_above}
