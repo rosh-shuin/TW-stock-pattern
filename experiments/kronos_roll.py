@@ -25,8 +25,8 @@
   python experiments/kronos_roll.py zeroshot --model mini
   python experiments/kronos_roll.py roll --model mini --max-minutes 320     # 0 完成、75 時間到需接續
   python experiments/kronos_roll.py status --model mini                     # phase=new/warm/roll/done
-  python experiments/kronos_roll.py ready                                    # ready=true 代表兩個模型都跑完
-  python experiments/kronos_roll.py evaluate
+  python experiments/kronos_roll.py ready                                    # ready=兩個都跑完、any=至少一個跑完
+  python experiments/kronos_roll.py evaluate      # 兩個都完成→正式結果；只有一個完成→暫時結果（不下判定）
 """
 import argparse
 import json
@@ -439,6 +439,9 @@ def _scores(grid, frame, h, shape_hi, shape_lo):
 
 def evaluate(state=None, zs=None, results_dir=None):
     state, zs, results_dir = state or STATE, zs or ZS, results_dir or RESULTS
+    models = [m for m in ko.MODELS if _phase(m, state) == "done"]
+    assert models, "no finished model to evaluate"
+    final = len(models) == len(ko.MODELS)
     s = setup()
     grid = s.grid
     shape_hi = np.full((grid.T, grid.S), np.nan)
@@ -447,7 +450,7 @@ def evaluate(state=None, zs=None, results_dir=None):
         csum = np.cumsum(np.nan_to_num(arr.astype(np.float64)), axis=0)
         target[ko.SHAPE_DAYS:] = (csum[ko.SHAPE_DAYS:] - csum[:-ko.SHAPE_DAYS]) / ko.SHAPE_DAYS
     results, primary = {}, []
-    for name in ko.MODELS:
+    for name in models:
         sets = {"tuned": pd.read_parquet(state / name / "forecasts.parquet"),
                 "zero90": pd.read_parquet(zs / name / "forecasts.parquet")}
         long_files = sorted(LONG.glob(f"ohlc-{name}-*.parquet"))
@@ -476,18 +479,24 @@ def evaluate(state=None, zs=None, results_dir=None):
                         (name, h, "P2", model[f"h{h}"]["tuned"]["all_four_2pct"]["pval_e"]),
                         (name, h, "P3", paired["pval_e"])]
         results[name] = model
-    passed = benjamini_hochberg([p for *_, p in primary], ko.FDR_Q)
-    verdicts = {f"{n}-T+{h}-{m}": bool(ok) for (n, h, m, _), ok in zip(primary, passed)}
-    meta = {"lookback": LOOKBACK, "predict": PREDICT, "train_end": TRAIN_END, "val_end": VAL_END, "test_start": TEST_START,
+    verdicts = None
+    if final:
+        passed = benjamini_hochberg([p for *_, p in primary], ko.FDR_Q)
+        verdicts = {f"{n}-T+{h}-{m}": bool(ok) for (n, h, m, _), ok in zip(primary, passed)}
+    meta = {"final": final, "models": models,"lookback": LOOKBACK, "predict": PREDICT, "train_end": TRAIN_END, "val_end": VAL_END, "test_start": TEST_START,
             "epoch_windows": EPOCH_WINDOWS, "max_epochs": MAX_EPOCHS, "lr_warm": LR_WARM, "lr_roll": LR_ROLL,
             "new_fraction": NEW_FRACTION, "replay_ratio": REPLAY_RATIO, "samples": SAMPLES,
             "kronos_commit": os.environ.get("KRONOS_COMMIT"), "data_last_date": grid.date_str(grid.T - 1)}
     results_dir.mkdir(parents=True, exist_ok=True)
-    (results_dir / "kronos_roll_results.json").write_text(json.dumps(
+    stem = "kronos_roll" if final else "kronos_roll_interim"
+    (results_dir / f"{stem}_results.json").write_text(json.dumps(
         {"meta": meta, "verdicts": verdicts, "results": results}, ensure_ascii=False, indent=1, default=float),
         encoding="utf-8")
     text = render(meta, verdicts, results)
-    (results_dir / "kronos_roll_report.md").write_text(text, encoding="utf-8")
+    (results_dir / f"{stem}_report.md").write_text(text, encoding="utf-8")
+    if final:
+        for f in results_dir.glob("kronos_roll_interim_*"):
+            f.unlink()
     print(text)
 
 
@@ -497,9 +506,16 @@ def _pct(x):
 
 def render(meta, verdicts, results):
     label = {"tuned": "滾動微調（前 90 日）", "zero90": "未微調（前 90 日）", "zero_long": "未微調（長上下文，前次實驗）"}
-    lines = ["# Kronos 滾動微調：先訓練、後測試", "",
+    head = "# Kronos 滾動微調：先訓練、後測試" + ("" if verdicts is not None else "（暫時結果）")
+    lines = [head, "",
              f"暖身訓練用到 {meta['train_end']}、驗證到 {meta['val_end']}，之後每 5 個交易日更新一次；"
              f"測試期 {meta['test_start']} 起；資料到 {meta['data_last_date']}。12 個主要檢定以 BH 控制 FDR 10%。", ""]
+    if verdicts is None:
+        lines += [f"目前只有 {'、'.join(meta['models'])} 完成；以下只列原始 p 值，"
+                  "通過與否要等兩個模型都完成、12 項一起做 BH 後才判定。", ""]
+
+    def verdict(key):
+        return "待判定" if verdicts is None else ("通過" if verdicts[key] else "未通過")
     for name, model in results.items():
         warm = "、".join(f"第 {w['epoch'] + 1} 輪驗證損失 {w['val_loss']:.4f}" for w in model["warmup"])
         lines += [f"## Kronos-{name}", "",
@@ -523,12 +539,12 @@ def render(meta, verdicts, results):
             ic = tuned["rank_ic"]
             lines.append(
                 f"- T+{h}：微調版方向命中 {_pct(d['p'])}（95% 區間 {_pct(d['ci_lo'])}～{_pct(d['ci_hi'])}），"
-                f"P1 {'通過' if verdicts[f'{name}-T+{h}-P1'] else '未通過'}（p={d['pval']:.3g}）；"
+                f"P1 {verdict(f'{name}-T+{h}-P1')}（p={d['pval']:.3g}）；"
                 f"四價 ±2% 比樸素多 {100 * f['edge']:+.1f} 個百分點，"
-                f"P2 {'通過' if verdicts[f'{name}-T+{h}-P2'] else '未通過'}（p={f['pval_e']:.3g}）；"
+                f"P2 {verdict(f'{name}-T+{h}-P2')}（p={f['pval_e']:.3g}）；"
                 f"方向命中比未微調多 {100 * paired['edge']:+.1f} 個百分點"
                 f"（95% 區間 {100 * paired['edge_lo']:+.1f}～{100 * paired['edge_hi']:+.1f}），"
-                f"P3 {'通過' if verdicts[f'{name}-T+{h}-P3'] else '未通過'}（p={paired['pval_e']:.3g}）；"
+                f"P3 {verdict(f'{name}-T+{h}-P3')}（p={paired['pval_e']:.3g}）；"
                 f"每日排序相關 {ic['mean']:+.3f}（t={ic['t']:+.2f}）。")
         lines.append("")
     lines.append("說明：方向命中排除實際平盤；同日隨機基準＝當天預測上漲比例×實際上漲比例＋兩者下跌比例相乘；"
@@ -548,7 +564,9 @@ def main():
     if args.mode == "status":
         print(f"phase={_phase(args.model)}")
     elif args.mode == "ready":
-        print("ready=" + str(all(_phase(m) == "done" for m in ko.MODELS)).lower())
+        done = [_phase(m) == "done" for m in ko.MODELS]
+        print("ready=" + str(all(done)).lower())
+        print("any=" + str(any(done)).lower())
     elif args.mode == "zeroshot":
         zeroshot(args.model)
     elif args.mode == "smoke":

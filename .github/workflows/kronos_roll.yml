@@ -1,0 +1,193 @@
+name: kronos-roll
+
+on:
+  push:
+    branches: [kronos-experiment]
+    paths: [".github/workflows/kronos_roll.yml"]
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 接續哪個模型
+        type: choice
+        options: [mini, small]
+        default: mini
+      state_key:
+        description: 接續用的狀態快取（留空＝最新的）
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  KRONOS_COMMIT: 67b630e67f6a18c9e9be918d9b4337c960db1e9a
+  DATA_KEY: twpv-data-51733584674-1
+  HF_HUB_DISABLE_TELEMETRY: "1"
+
+jobs:
+  zeroshot:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [mini, small]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: cached
+        uses: actions/cache/restore@v4
+        with:
+          path: zs/${{ matrix.model }}
+          key: kronos-roll-v1-zs-${{ matrix.model }}
+          lookup-only: true
+      - if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - if: steps.cached.outputs.cache-hit != 'true'
+        name: Install
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm
+          git clone -q https://github.com/shiyu-coder/Kronos.git kronos
+          git -C kronos checkout -q "$KRONOS_COMMIT"
+      - if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: ${{ env.DATA_KEY }}
+          fail-on-cache-miss: true
+      - if: steps.cached.outputs.cache-hit != 'true'
+        run: python -u experiments/kronos_roll.py zeroshot --model ${{ matrix.model }}
+      - if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: zs/${{ matrix.model }}
+          key: kronos-roll-v1-zs-${{ matrix.model }}
+
+  roll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.model) || '["mini","small"]') }}
+    concurrency:
+      group: kronos-roll-${{ matrix.model }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm
+          git clone -q https://github.com/shiyu-coder/Kronos.git kronos
+          git -C kronos checkout -q "$KRONOS_COMMIT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: ${{ env.DATA_KEY }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: state/${{ matrix.model }}
+          key: ${{ inputs.state_key || format('kronos-roll-v1-{0}-latest', matrix.model) }}
+          restore-keys: kronos-roll-v1-${{ matrix.model }}-
+      - id: status
+        run: python experiments/kronos_roll.py status --model ${{ matrix.model }} | tee -a "$GITHUB_OUTPUT"
+      - id: roll
+        if: steps.status.outputs.phase != 'done'
+        run: |
+          set +e
+          python -u experiments/kronos_roll.py roll --model ${{ matrix.model }} --max-minutes 320
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 75 ]; then exit "$code"; fi
+      - if: always() && steps.status.outputs.phase != 'done' && steps.roll.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: state/${{ matrix.model }}
+          key: kronos-roll-v1-${{ matrix.model }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: steps.roll.outputs.code == '75'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: >-
+          gh workflow run kronos_roll.yml --ref "$GITHUB_REF_NAME"
+          -f model=${{ matrix.model }}
+          -f state_key=kronos-roll-v1-${{ matrix.model }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  evaluate:
+    needs: [zeroshot, roll]
+    if: ${{ !cancelled() && needs.roll.result == 'success' && (needs.zeroshot.result == 'success' || needs.zeroshot.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: kronos-roll-evaluate
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: state/mini
+          key: kronos-roll-v1-mini-latest
+          restore-keys: kronos-roll-v1-mini-
+      - uses: actions/cache/restore@v4
+        with:
+          path: state/small
+          key: kronos-roll-v1-small-latest
+          restore-keys: kronos-roll-v1-small-
+      - id: ready
+        run: python experiments/kronos_roll.py ready | tee -a "$GITHUB_OUTPUT"
+      - if: steps.ready.outputs.any == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: ${{ env.DATA_KEY }}
+          fail-on-cache-miss: true
+      - if: steps.ready.outputs.any == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: zs/mini
+          key: kronos-roll-v1-zs-mini
+      - if: steps.ready.outputs.any == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: zs/small
+          key: kronos-roll-v1-zs-small
+      - if: steps.ready.outputs.any == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: long
+          key: kronos-roll-v1-long
+      - if: steps.ready.outputs.any == 'true'
+        run: python -u experiments/kronos_roll.py evaluate
+      - if: steps.ready.outputs.any == 'true'
+        name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/results
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Kronos 滾動微調結果（$(python experiments/kronos_roll.py ready | tr '\n' ' ')）[skip ci]"
+          git pull --rebase
+          git push
