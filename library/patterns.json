@@ -50,6 +50,69 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-24",
+   "summary": {
+    "entry": {
+     "official": 0,
+     "watch": 0,
+     "candidates": 400,
+     "breakeven": 0.3333333333333333,
+     "train_range": [
+      "2022-04-06",
+      "2024-09-05"
+     ],
+     "holdout_range": [
+      "2025-03-13",
+      "2026-07-01"
+     ],
+     "train_base": 0.3852962736652409,
+     "holdout_check": {
+      "tested": 400,
+      "above_base": 50,
+      "above_breakeven": 30,
+      "above_both": 26,
+      "nominal": 0
+     },
+     "holdout_base": 0.3241786029907164,
+     "null": {
+      "official": 0,
+      "watch": 2,
+      "candidates": 400,
+      "seed": 20261221
+     }
+    },
+    "exit": {
+     "official": 285,
+     "watch": 0,
+     "candidates": 400,
+     "breakeven": 0.3333333333333333,
+     "train_range": [
+      "2022-04-06",
+      "2024-11-05"
+     ],
+     "holdout_range": [
+      "2025-05-09",
+      "2026-09-24"
+     ],
+     "train_base": 0.3317846225155331,
+     "holdout_check": {
+      "tested": 400,
+      "above_base": 383,
+      "above_breakeven": 394,
+      "above_both": 383,
+      "nominal": 264
+     },
+     "holdout_base": 0.3468938896310456,
+     "null": {
+      "official": 0,
+      "watch": 10,
+      "candidates": 400,
+      "seed": 20261221
+     }
+    }
+   }
   }
  ],
  "patterns": [
@@ -147,7 +210,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7765"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=1&gap@0>=0.5&lu@1",
@@ -243,7 +312,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "6751",
+     "7765",
+     "8272"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&cum2>=4",
@@ -338,7 +416,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&cum3>=4&lu@1",
@@ -434,7 +516,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&gap@0>=0.5",
@@ -530,7 +619,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&gap@0>=0.5&vr@0>=1.6",
@@ -627,7 +717,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&gap@4>=0.5&lu@1",
@@ -723,7 +814,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&high3&vr@0>=1.6",
@@ -819,7 +914,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&lo@3<lo@4&lu@1",
@@ -915,7 +1017,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&lsh@3>=0.5&lu@1",
@@ -1011,7 +1117,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&lu@1&volmax3",
@@ -1108,7 +1218,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&vol@0>vol@1&vr@1>=1.6",
@@ -1204,7 +1315,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@1>=2&vr@0>=1",
@@ -1299,7 +1414,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@2>=0.3&lo@3<lo@4&lu@1",
@@ -1395,7 +1517,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7819"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@2>=0.3&lsh@0>=0.5&lu@1",
@@ -1491,7 +1619,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "7547",
+     "7765"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@3<=-1&lu@1",
@@ -1587,7 +1723,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&body@4<=-0.3&cum3>=4&lu@1",
@@ -1683,7 +1820,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7765",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@4<=-0.3&high3&lu@1",
@@ -1779,7 +1923,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7765",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&body@4<=-0.3&lsh@0>=0.5&lu@1",
@@ -1876,7 +2027,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&body@4<=-0.3&lu@1",
@@ -1972,7 +2124,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&cl@3>cl@4&gap@0>=0.5&lu@1",
@@ -2069,7 +2222,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&cl@3>cl@4&high5&lu@1",
@@ -2165,7 +2319,17 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "7765",
+     "7819",
+     "8272",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&cl@3>cl@4&vol@0>vol@1&vr@1>=1.6",
@@ -2261,7 +2425,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&cum2>=2&lo@3<lo@4&lu@1",
@@ -2357,7 +2527,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&cum2>=4&lu@1",
@@ -2452,7 +2626,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&cum3>=4&gap@0>=0.5&lu@1",
@@ -2549,7 +2727,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&cum3>=4&gap@3>=0.5&lu@1",
@@ -2645,7 +2824,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "7765",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&cum3>=4&lsh@2>=0.5&lu@1",
@@ -2741,7 +2928,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&gap@0>=0.5&lsh@3>=0.5&lu@1",
@@ -2837,7 +3028,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7819"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&high2&vol@0>vol@1&vr@1>=1.6",
@@ -2933,7 +3130,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&high3&lu@1&vol@1>vol@2",
@@ -3029,7 +3230,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&high5&lsh@0>=0.5&lu@1",
@@ -3125,7 +3333,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "7765"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lo@3<lo@4&lsh@0>=0.5&lu@1",
@@ -3221,7 +3436,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&lo@3<lo@4&lu@1&vol@2>vol@3",
@@ -3317,7 +3536,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&lo@3<lo@4&lu@2",
@@ -3412,7 +3635,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7819"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lsh@0>=0.5&lsh@3>=0.5&lu@1",
@@ -3508,7 +3737,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&lsh@0>=0.5&lu@1&vol@1>vol@2",
@@ -3604,7 +3837,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lsh@0>=0.5&lu@1&volmax5",
@@ -3701,7 +3941,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-0.3&lsh@0>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -3797,7 +4038,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lsh@0>=1.5&lu@1&vol@0>vol@4",
@@ -3893,7 +4140,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&lsh@0>=1.5&vr@1>=1.6",
@@ -3988,7 +4239,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4726"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lu@1&lu@4&vr@0>=0.4",
@@ -4084,7 +4341,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7819"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lu@1&vol@0>vol@1",
@@ -4179,7 +4442,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6751",
+     "6910",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lu@1&vol@1>vol@2",
@@ -4274,7 +4545,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "6910",
+     "7547",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@0<=-0.3&lu@1&vr@0>=1&vr@4>=1.6",
@@ -4370,7 +4650,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-0.3&vol@0>vol@1&vr@1>=1",
@@ -4466,7 +4750,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0<=-1&cl@2>cl@3&lsh@3>=0.5&lu@1",
@@ -4562,7 +4847,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-1&lo@3<lo@4&lu@1",
@@ -4657,7 +4946,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-2&body@1>=2&lu@1",
@@ -4752,7 +5045,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0<=-2&cum3>=4&gap@0>=0.5",
@@ -4847,7 +5144,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0>=0.3&lo@0<lo@1&lu@2",
@@ -4943,7 +5244,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@0>=1&cum2>=4&lu@1&ush@0>=0.5",
@@ -5039,7 +5341,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@0>=1&ush@0>=1.5&vr@1>=1.6",
@@ -5134,7 +5440,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=0.3&disp@4&volmax5",
@@ -5229,7 +5539,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6423"
+    ]
+   }
   },
   {
    "id": "X:body@1>=0.3&vol@0>vol@1&vr@1>=1.6",
@@ -5324,7 +5640,17 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6470",
+     "6588",
+     "6884",
+     "6910",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@1>=0.3&vr@0>=1.6&vr@4>=1.6",
@@ -5419,7 +5745,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=1&disp@2&ret@1>=1&vol@0>vol@4",
@@ -5515,7 +5845,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=1&disp@3&vol@1>vol@2",
@@ -5610,7 +5944,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=1&disp@3&volmax5&vr@4<=-0.4",
@@ -5706,7 +6044,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=1&gap@4>=1.5&lu@1",
@@ -5802,7 +6144,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=1&lo@2<lo@3&lu@1",
@@ -5898,7 +6241,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=1&lsh@3>=0.5&lu@1",
@@ -5994,7 +6338,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=1&lsh@3>=0.5&lu@4",
@@ -6090,7 +6435,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=1&lu@1&volmax2",
@@ -6185,7 +6531,22 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447",
+     "4168",
+     "6214",
+     "6588",
+     "6751",
+     "6884",
+     "6910",
+     "7547",
+     "8272",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@1>=1&ush@0>=0.5&vr@0>=1.6",
@@ -6281,7 +6642,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=1&ush@0>=1.5&vr@1>=1.6",
@@ -6376,7 +6738,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "6910",
+     "7547",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@1>=1&vr@0>=1&vr@4>=1.6",
@@ -6472,7 +6843,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&body@2<=-0.3&high3&vr@0>=1.6",
@@ -6568,7 +6940,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&body@2<=-0.3&vr@3>=1.6",
@@ -6663,7 +7041,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&body@2>=0.3&lu@1&volmax3",
@@ -6760,7 +7142,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&body@2>=0.3&vol@0>vol@1&vr@1>=1",
@@ -6857,7 +7240,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&body@4<=-0.3&gap@0>=0.5&vr@0>=1.6",
@@ -6953,7 +7337,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "6838",
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&body@4<=-1&vr@0>=1",
@@ -7048,7 +7440,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6838"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&body@4>=0.3&lsh@0>=0.5&vr@3>=1.6",
@@ -7144,7 +7542,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&cl@3<cl@4&lsh@0>=0.5&vr@0>=1.6",
@@ -7240,7 +7642,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&cl@3>cl@4&gap@0>=0.5&vr@0>=1.6",
@@ -7337,7 +7743,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&cl@3>cl@4&vol@0>vol@1&vr@1>=1.6",
@@ -7433,7 +7840,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6470",
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&cum5>=4&lsh@2>=0.5&vr@0>=1.6",
@@ -7530,7 +7944,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&cum5>=4&vol@0>vol@1&vr@1>=1",
@@ -7627,7 +8042,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&cum5>=4&volmax2",
@@ -7723,7 +8139,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&gap@0>=0.5&ush@0>=0.5&vr@0>=1.6",
@@ -7819,7 +8236,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447",
+     "4168"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@0>=0.5&vol@0>vol@1",
@@ -7915,7 +8339,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&gap@0>=0.5&vr@0>=1.6&vr@4>=1",
@@ -8011,7 +8436,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@1>=0.5&lsh@1>=0.5&vr@0>=1.6",
@@ -8107,7 +8538,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6841"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@1>=0.5&vol@0>vol@1",
@@ -8202,7 +8639,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&gap@2>=0.5&lsh@2>=0.5&vr@0>=1.6",
@@ -8298,7 +8739,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6838"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@3>=0.5&lsh@2>=0.5&vr@0>=1.6",
@@ -8394,7 +8841,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6838"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@3>=1.5&vr@0>=1",
@@ -8489,7 +8942,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5388"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@4>=0.5&lsh@0>=0.5&vr@4>=1.6",
@@ -8585,7 +9044,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&gap@4>=0.5&lu@1&vr@0>=1.6",
@@ -8681,7 +9144,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6838"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@4>=0.5&vol@0>vol@1&vr@1>=1",
@@ -8777,7 +9246,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&gap@4>=0.5&volmax3",
@@ -8872,7 +9345,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "2548"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&gap@4>=0.5&vr@0>=1&vr@4>=1.6",
@@ -8968,7 +9447,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&gap@4>=0.5&vr@3>=1.6",
@@ -9063,7 +9546,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&hi@2>hi@3&vol@0>vol@1&vr@1>=1.6",
@@ -9160,7 +9647,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&hi@3<hi@4&lsh@0>=0.5&vr@0>=1.6",
@@ -9256,7 +9744,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&hi@3<hi@4&volmax5&vr@0>=1.6",
@@ -9353,7 +9847,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&high3&lsh@1>=0.5&vr@0>=1.6",
@@ -9450,7 +9945,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&high3&ush@0>=1.5&vr@0>=1.6",
@@ -9546,7 +10042,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&lo@1>lo@2&lu@1&volmax3",
@@ -9643,7 +10146,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lo@2<lo@3&lu@1&volmax3",
@@ -9740,7 +10244,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lo@2<lo@3&vol@0>vol@1&vr@0>=1.6",
@@ -9836,7 +10341,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lo@2>lo@3&lu@1&volmax3",
@@ -9933,7 +10442,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lo@3<lo@4&lsh@0>=0.5&lu@1",
@@ -10030,7 +10540,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lsh@1>=0.5&vol@0>vol@1",
@@ -10126,7 +10637,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lsh@1>=0.5&vr@0>=1.6",
@@ -10223,7 +10738,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lu@1&ret@3<=-0.3",
@@ -10320,7 +10836,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lu@1&ret@4<=-0.3",
@@ -10417,7 +10934,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lu@1&ush@0>=0.5",
@@ -10514,7 +11032,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lu@1&vol@0>vol@2",
@@ -10611,7 +11130,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&lu@1&vol@3<vol@4",
@@ -10708,7 +11228,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&ret@4<=-0.3&vr@0>=1.6",
@@ -10804,7 +11325,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "6838",
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -10901,7 +11430,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&vol@0>vol@2&vr@3>=1.6",
@@ -10997,7 +11527,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&volmax2&vr@0>=1.6",
@@ -11094,7 +11628,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@0>=0.5&vr@0>=1",
@@ -11190,7 +11725,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@1>=0.5&ret@4>=0.3&vr@0>=1.6",
@@ -11286,7 +11822,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5388"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&lsh@1>=0.5&ush@0>=0.5&vr@0>=1.6",
@@ -11383,7 +11925,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@1>=0.5&vol@0>vol@1&vr@1>=1",
@@ -11479,7 +12022,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6470"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&lsh@1>=0.5&volmax5",
@@ -11575,7 +12124,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@1>=0.5&vr@1>=1.6",
@@ -11671,7 +12221,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@1>=0.5&vr@3>=1.6",
@@ -11766,7 +12317,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lsh@2>=0.5&ret@2>=1&vr@0>=1.6",
@@ -11862,7 +12417,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6838"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&lsh@2>=0.5&vol@2>vol@3&vr@0>=1.6",
@@ -11958,7 +12519,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lsh@2>=0.5&vr@0>=1.6&vr@2>=1",
@@ -12054,7 +12619,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lsh@2>=0.5&vr@3>=1.6",
@@ -12149,7 +12718,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lsh@3>=0.5&lu@1&volmax3",
@@ -12246,7 +12819,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&lsh@3>=0.5&ush@0>=0.5&vr@0>=1.6",
@@ -12342,7 +12916,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lu@1&ret@2<=-1",
@@ -12437,7 +13015,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&lu@1&ret@4<=-0.3&vol@0>vol@1",
@@ -12533,7 +13115,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&lu@1&ush@0>=0.5&volmax3",
@@ -12630,7 +13218,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&ret@0>=0.3&ush@0>=0.5&vr@0>=1.6",
@@ -12727,7 +13316,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&ret@0>=2&ush@0>=0.5&vr@0>=1.6",
@@ -12823,7 +13413,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&ret@4<=-0.3&vol@0>vol@1&vr@1>=1",
@@ -12919,7 +13513,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6470",
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:body@1>=2&ret@4>=2&vr@3>=1.6",
@@ -13014,7 +13615,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&ush@0>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -13110,7 +13715,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&ush@0>=0.5&vr@0>=1.6&vr@4>=1",
@@ -13206,7 +13815,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@1>=2&vol@1>vol@2&volmax5&vr@0>=1.6",
@@ -13303,7 +13916,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&volmax5&vr@4>=1",
@@ -13399,7 +14013,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@1>=2&vr@0>=1&vr@2<=-0.4",
@@ -13494,7 +14109,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168"
+    ]
+   }
   },
   {
    "id": "X:body@2>=0.3&cl@3>cl@4&vol@0>vol@1&vr@1>=1.6",
@@ -13590,7 +14211,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5353",
+     "6470",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@2>=0.3&lsh@0>=0.5&lu@1&vol@1>vol@2",
@@ -13686,7 +14315,18 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "4168",
+     "5353",
+     "6838",
+     "6841",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@2>=0.3&lsh@0>=1.5&lu@1&vol@0>vol@2",
@@ -13782,7 +14422,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5353",
+     "6838",
+     "6841"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&cl@0<cl@1&vol@1>vol@2",
@@ -13877,7 +14525,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3023"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&cl@0<cl@1&vr@1>=1.6",
@@ -13972,7 +14626,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@2>=2&cum3>=2&lsh@0>=1.5&vol@1>vol@2",
@@ -14068,7 +14726,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5353"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&gap@0<=-0.5&vr@1>=1.6",
@@ -14163,7 +14827,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@2>=2&lo@0<lo@1&lu@2",
@@ -14259,7 +14927,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@2>=2&lo@0<lo@1&vr@1>=1.6",
@@ -14355,7 +15024,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@2>=2&lsh@0>=1.5&vr@1>=1",
@@ -14450,7 +15120,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4726",
+     "5353"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&lsh@1>=0.5&vol@1>vol@2",
@@ -14545,7 +15222,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3023",
+     "4147"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&lsh@1>=0.5&vr@1>=1.6",
@@ -14641,7 +15325,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@2>=2&ret@3<=-0.3&vr@1>=1.6",
@@ -14737,7 +15422,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@2>=2&vol@0<vol@1&vr@1>=1.6",
@@ -14832,7 +15518,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "4147",
+     "4726"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&vol@0<vol@2&vol@1>vol@2",
@@ -14927,7 +15621,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4162"
+    ]
+   }
   },
   {
    "id": "X:body@2>=2&vol@1>vol@2&vr@1>=1.6",
@@ -15022,7 +15722,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "4147",
+     "5353"
+    ]
+   }
   },
   {
    "id": "X:body@3<=-0.3&lsh@0>=0.5&lu@1",
@@ -15118,7 +15826,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@3<=-0.3&lsh@0>=0.5&lu@2",
@@ -15213,7 +15922,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3<=-0.3&lsh@3>=0.5&lu@1&volmax3",
@@ -15310,7 +16023,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@3<=-0.3&vol@0>vol@4&vr@4>=1.6",
@@ -15405,7 +16119,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3<=-1&gap@4>=0.5&vr@0>=1&vr@4>=1.6",
@@ -15501,7 +16219,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3<=-1&lsh@0>=0.5&vr@1>=1.6",
@@ -15596,7 +16318,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3<=-1&vol@0>vol@3&vr@0>=1&vr@4>=1.6",
@@ -15692,7 +16418,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3>=2&body@4<=-0.3&vr@2>=1.6",
@@ -15787,7 +16517,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3>=2&cl@1<cl@2&vr@2>=1.6",
@@ -15882,7 +16616,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@3>=2&gap@2>=0.5&vr@2>=1.6",
@@ -15978,7 +16716,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@3>=2&gap@2>=1.5&vr@2>=1.6",
@@ -16074,7 +16813,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@3>=2&lo@1<lo@2&vr@2>=1.6",
@@ -16170,7 +16910,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@3>=2&lsh@0>=0.5&vr@1>=1.6",
@@ -16266,7 +17007,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4<=-0.3&cl@2>cl@3&vol@0>vol@1&vr@1>=1.6",
@@ -16362,7 +17104,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5353",
+     "6470",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&cl@3>cl@4&vol@0>vol@1&vr@1>=1.6",
@@ -16458,7 +17208,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5353",
+     "6470",
+     "6884",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&gap@0>=1.5&lsh@0>=0.5&lu@1",
@@ -16555,7 +17314,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4<=-0.3&lo@0<lo@1&lu@2",
@@ -16650,7 +17410,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6183",
+     "6697",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&lsh@0>=0.5&lu@1&vol@0>vol@1",
@@ -16747,7 +17515,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4<=-0.3&lsh@0>=0.5&lu@1&vol@1>vol@2",
@@ -16843,7 +17612,17 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "5353",
+     "6838",
+     "6884",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&lsh@0>=0.5&lu@2",
@@ -16939,7 +17718,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4<=-0.3&lsh@0>=0.5&vr@1>=1.6",
@@ -17034,7 +17814,18 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "5353",
+     "6183",
+     "6838",
+     "6884",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&lsh@1>=0.5&lu@2",
@@ -17129,7 +17920,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3704",
+     "6526",
+     "6697",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&lsh@4>=0.5&lu@2&vr@1>=1",
@@ -17225,7 +18025,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5212"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&lu@1&vol@0>vol@1",
@@ -17321,7 +18127,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4<=-0.3&lu@1&vr@0>=1.6",
@@ -17417,7 +18224,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4<=-0.3&lu@2&ret@0<=-1",
@@ -17512,7 +18320,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6183",
+     "6697"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&ush@0>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -17608,7 +18423,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:body@4<=-0.3&vr@0>=1&vr@4>=1.6",
@@ -17703,7 +18524,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:body@4<=-1&hi@0<hi@1&lu@2",
@@ -17798,7 +18623,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6183"
+    ]
+   }
   },
   {
    "id": "X:body@4>=1&lu@4&ush@0>=0.5&vr@0>=1",
@@ -17895,7 +18726,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:body@4>=1&vr@0>=1.6&vr@4>=1.6",
@@ -17990,7 +18822,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:cl@0<cl@1&lsh@0>=1.5&vr@1>=1.6",
@@ -18085,7 +18921,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:cl@0<cl@2&cum3>=2&vr@1>=1.6",
@@ -18180,7 +19020,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:cl@1>cl@2&disp@2&vr@0>=0.4",
@@ -18275,7 +19119,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6423"
+    ]
+   }
   },
   {
    "id": "X:cl@1>cl@2&hi@1>hi@2&ld@0",
@@ -18370,7 +19220,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6263",
+     "7714"
+    ]
+   }
   },
   {
    "id": "X:cl@2<cl@3&lu@1&ush@0>=0.5",
@@ -18465,7 +19322,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447"
+    ]
+   }
   },
   {
    "id": "X:cl@3<cl@4&vr@0>=1&vr@4>=1.6",
@@ -18560,7 +19423,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:cl@3>cl@4&lsh@1>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -18656,7 +19523,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6470"
+    ]
+   }
   },
   {
    "id": "X:cl@3>cl@4&ush@0>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -18752,7 +19625,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:cl@3>cl@4&volmax5&vr@1>=1.6",
@@ -18848,7 +19727,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:cum2>=4&lo@0>lo@1&lu@1&ush@0>=1.5",
@@ -18944,7 +19824,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168"
+    ]
+   }
   },
   {
    "id": "X:cum2>=4&lu@1&ush@0>=0.5&vol@1>vol@2",
@@ -19041,7 +19927,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:cum2>=4&ush@0>=1.5&vr@1>=1",
@@ -19136,7 +20023,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168"
+    ]
+   }
   },
   {
    "id": "X:cum2>=4&ush@1>=0.5&vol@0>vol@1&vr@1>=1.6",
@@ -19232,7 +20125,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:cum3>=2&lo@0<lo@1&lu@2",
@@ -19328,7 +20225,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:disp@0&lo@0>lo@4&volmax5&vr@1<=-0.4",
@@ -19424,7 +20322,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:disp@1&hi@0>hi@4&ret@4>=0.3&volmax5",
@@ -19520,7 +20422,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "8272"
+    ]
+   }
   },
   {
    "id": "X:disp@1&hi@2>hi@3&lo@0>lo@4&volmax5",
@@ -19616,7 +20524,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "8272"
+    ]
+   }
   },
   {
    "id": "X:disp@2&hi@0>hi@4&volmax5",
@@ -19711,7 +20625,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6423",
+     "8272"
+    ]
+   }
   },
   {
    "id": "X:disp@2&vr@0>=0.4&vr@4<=-0.4",
@@ -19806,7 +20727,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:disp@3&lo@1>lo@2&vr@0>=0.4",
@@ -19901,7 +20826,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4174",
+     "6865"
+    ]
+   }
   },
   {
    "id": "X:disp@4&high3&vr@0>=0.4",
@@ -19996,7 +20928,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4174",
+     "6865"
+    ]
+   }
   },
   {
    "id": "X:disp@4&vol@0>vol@3&vr@0>=0.4",
@@ -20091,7 +21030,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4174",
+     "6245",
+     "6423",
+     "6865"
+    ]
+   }
   },
   {
    "id": "X:gap@0>=0.5&lu@1&ush@0>=0.5",
@@ -20187,7 +21135,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:gap@4>=0.5&lu@1&ush@0>=0.5",
@@ -20283,7 +21232,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:hi@0>hi@1&vr@0>=1&vr@4>=1.6",
@@ -20379,7 +21329,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:hi@1>hi@2&lsh@3>=1.5&vr@0>=1",
@@ -20475,7 +21426,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:hi@1>hi@2&ush@0>=1.5&vr@1>=1&vr@4>=1.6",
@@ -20571,7 +21523,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:hi@2<hi@3&lsh@3>=0.5&lu@1",
@@ -20666,7 +21622,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:hi@3<hi@4&lsh@0>=0.5&lu@1&vol@1>vol@2",
@@ -20762,7 +21722,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:hi@3<hi@4&lsh@0>=0.5&vr@1>=1.6",
@@ -20857,7 +21823,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:hi@3<hi@4&lsh@1>=0.5&lu@2",
@@ -20952,7 +21924,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "2374",
+     "6697"
+    ]
+   }
   },
   {
    "id": "X:hi@3<hi@4&lsh@4>=0.5&lu@2",
@@ -21047,7 +22026,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6588"
+    ]
+   }
   },
   {
    "id": "X:hi@3<hi@4&lu@1&vr@0>=1.6",
@@ -21143,7 +22128,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:hi@3<hi@4&lu@2&vr@2>=0.4",
@@ -21239,7 +22225,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:hi@3<hi@4&ret@1>=1&vr@0>=1.6",
@@ -21335,7 +22322,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:hi@3<hi@4&vol@0>vol@1&vr@1>=1",
@@ -21430,7 +22418,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6588",
+     "6884"
+    ]
+   }
   },
   {
    "id": "X:hi@3<hi@4&volmax2&vr@1>=1.6",
@@ -21526,7 +22521,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:ld@0&low2&vol@0>vol@4",
@@ -21621,7 +22617,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@0<lo@1&lo@3<lo@4&lu@2",
@@ -21716,7 +22716,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@0<lo@1&lsh@0>=1.5&ret@2>=0.3&vr@1>=1.6",
@@ -21812,7 +22816,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@0<lo@1&lsh@1>=0.5&lu@2",
@@ -21907,7 +22915,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6697"
+    ]
+   }
   },
   {
    "id": "X:lo@0<lo@1&lsh@4>=0.5&lu@2",
@@ -22002,7 +23016,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@0<lo@1&lu@2&vol@0<vol@3",
@@ -22097,7 +23115,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@0>lo@1&lu@1&ret@3>=0.3&ush@0>=1.5",
@@ -22193,7 +23215,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:lo@0>lo@1&lu@1&ush@0>=0.5&vr@4>=1.6",
@@ -22289,7 +23317,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@0>lo@4&lo@2<lo@3&lu@4",
@@ -22384,7 +23416,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "2395"
+    ]
+   }
   },
   {
    "id": "X:lo@2<lo@3&vr@0>=1&vr@4>=1.6",
@@ -22480,7 +23518,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lo@3<lo@4&lu@2&vol@3<vol@4",
@@ -22575,7 +23614,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lo@3<lo@4&lu@2&vr@2>=0.4",
@@ -22670,7 +23713,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7819"
+    ]
+   }
   },
   {
    "id": "X:lo@3<lo@4&lu@2&vr@4>=1",
@@ -22765,7 +23814,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lsh@0>=0.5&lsh@3>=0.5&lu@1",
@@ -22861,7 +23914,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@0>=0.5&lsh@4>=0.5&lu@1&vol@1>vol@2",
@@ -22958,7 +24012,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@0>=0.5&lsh@4>=0.5&lu@1&vol@3<vol@4",
@@ -23054,7 +24109,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "7765"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=0.5&lsh@4>=0.5&lu@1&volmax3",
@@ -23150,7 +24211,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=0.5&lsh@4>=0.5&lu@2",
@@ -23246,7 +24313,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@0>=0.5&lu@1&ret@4<=-0.3&vr@0>=1",
@@ -23343,7 +24411,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@0>=0.5&lu@1&ush@0>=1.5&vol@1>vol@2",
@@ -23439,7 +24508,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=0.5&lu@1&vol@1>vol@2&volmax2",
@@ -23535,7 +24611,17 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447",
+     "4168",
+     "5353",
+     "6884",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=0.5&ush@2>=1.5&vr@1>=1.6",
@@ -23630,7 +24716,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lsh@0>=0.5&vr@0>=1.6&vr@1>=1.6",
@@ -23726,7 +24816,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@0>=1.5&lsh@1>=0.5&vr@1>=1.6",
@@ -23821,7 +24912,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4726",
+     "6841"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=1.5&lu@1&vol@1>vol@2",
@@ -23916,7 +25014,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447",
+     "5353",
+     "6838",
+     "6841"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=1.5&lu@2&vr@1>=1",
@@ -24011,7 +25118,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "5353"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=1.5&ret@2>=1&vr@1>=1.6",
@@ -24106,7 +25219,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4726",
+     "5353",
+     "6838"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=1.5&vol@1>vol@2&vr@1>=1.6",
@@ -24201,7 +25322,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447",
+     "5353",
+     "6838",
+     "6841"
+    ]
+   }
   },
   {
    "id": "X:lsh@0>=1.5&vol@3<vol@4&vr@1>=1",
@@ -24296,7 +25426,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lsh@0>=1.5&vr@1>=1&vr@2>=1",
@@ -24391,7 +25525,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3447",
+     "4726",
+     "5353"
+    ]
+   }
   },
   {
    "id": "X:lsh@1>=0.5&lu@2&vol@2>vol@3",
@@ -24486,7 +25628,18 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "2379",
+     "3704",
+     "4147",
+     "5388",
+     "6526",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:lsh@2>=0.5&lu@4&ush@0>=0.5&vr@0>=1",
@@ -24583,7 +25736,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&lu@1&lu@4",
@@ -24679,7 +25833,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&lu@1&ret@0<=-0.3",
@@ -24774,7 +25929,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lsh@3>=0.5&lu@1&vol@0>vol@1",
@@ -24870,7 +26029,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&lu@2&vr@0>=0.4",
@@ -24966,7 +26126,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&lu@2&vr@4>=1",
@@ -25061,7 +26222,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3558"
+    ]
+   }
   },
   {
    "id": "X:lsh@3>=0.5&lu@4&vol@0>vol@4",
@@ -25157,7 +26324,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&lu@4&vr@0>=0.4",
@@ -25253,7 +26421,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&lu@4&vr@1>=1",
@@ -25349,7 +26518,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@3>=0.5&vol@0>vol@1&vr@1>=1",
@@ -25445,7 +26615,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lsh@4>=0.5&lu@2&ret@4<=-0.3&vr@2>=0.4",
@@ -25541,7 +26712,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lsh@4>=0.5&lu@2&vr@4>=1",
@@ -25636,7 +26811,14 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "3596",
+     "5388"
+    ]
+   }
   },
   {
    "id": "X:lsh@4>=0.5&vr@0>=1&vr@4>=1.6",
@@ -25731,7 +26913,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lu@1&ret@0>=2&ush@0>=0.5",
@@ -25826,7 +27012,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lu@1&ush@0>=0.5&vr@1>=0.4",
@@ -25922,7 +27112,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lu@1&ush@0>=0.5&vr@1>=1.6",
@@ -26018,7 +27209,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lu@1&ush@0>=0.5&vr@3>=1",
@@ -26114,7 +27306,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lu@1&ush@0>=1.5&vol@1>vol@2&volmax2",
@@ -26210,7 +27403,16 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "4168",
+     "6910",
+     "7547",
+     "8477"
+    ]
+   }
   },
   {
    "id": "X:lu@1&volmax3&vr@4>=1.6",
@@ -26305,7 +27507,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:lu@4&ret@0>=0.3&ush@0>=0.5&vr@0>=1",
@@ -26402,7 +27608,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:lu@4&vr@0>=1&vr@3>=1.6",
@@ -26498,7 +27705,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:ret@0>=0.3&ush@0>=1.5&vr@1>=1.6",
@@ -26594,7 +27802,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:ret@0>=2&ush@0>=0.5&vr@1>=1.6",
@@ -26689,7 +27898,13 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "9802"
+    ]
+   }
   },
   {
    "id": "X:ret@4<=-0.3&vol@0>vol@1&vr@1>=1.6",
@@ -26784,7 +27999,15 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": [
+     "6470",
+     "6884",
+     "7547"
+    ]
+   }
   },
   {
    "id": "X:ush@0>=0.5&vol@0>vol@1&vr@1>=1",
@@ -26880,7 +28103,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:ush@0>=0.5&volmax5&vr@1>=1.6",
@@ -26976,7 +28200,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:ush@0>=0.5&vr@0>=1.6&vr@4>=1.6",
@@ -27071,7 +28296,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:vol@0>vol@4&volmax2&vr@4>=1.6",
@@ -27167,7 +28396,8 @@
    "missed_runs": 0,
    "probation_since": "2026-12-24",
    "probation_until": "2027-03-25",
-   "retired_on": "2026-12-24"
+   "retired_on": "2026-12-24",
+   "rediscovered": 1
   },
   {
    "id": "X:vol@1>vol@2&volmin3&vr@2>=1.6",
@@ -27262,7 +28492,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   },
   {
    "id": "X:vol@1>vol@2&vr@0>=1.6&vr@4>=1.6",
@@ -27357,7 +28591,11 @@
    "last_discovery": "2026-12-24",
    "missed_runs": 0,
    "probation_since": "2026-12-24",
-   "probation_until": "2027-03-25"
+   "probation_until": "2027-03-25",
+   "today": {
+    "date": "2026-12-24",
+    "stocks": []
+   }
   }
  ],
  "live_as_of": "2026-12-24"
