@@ -1,0 +1,56 @@
+name: factor-data
+
+on:
+  push:
+    branches: [factor-experiment]
+    paths: ["experiments/factor_data.py", ".github/workflows/factor_data.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: factor-data
+  cancel-in-progress: false
+
+env:
+  DATA_KEY: twpv-data-51816463123-1
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [twse_insti, twse_margin, twse_sbl, tpex_insti, tpex_margin, tpex_sbl, revenue]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q -r requirements.txt lxml html5lib beautifulsoup4
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: ${{ env.DATA_KEY }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: factor_data/${{ matrix.source }}
+          key: factor-v1-${{ matrix.source }}-latest
+          restore-keys: factor-v1-${{ matrix.source }}-
+      - id: fetch
+        run: |
+          set +e
+          python -u experiments/factor_data.py fetch --source ${{ matrix.source }} --max-minutes 320
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 75 ]; then exit "$code"; fi
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: factor_data/${{ matrix.source }}
+          key: factor-v1-${{ matrix.source }}-${{ github.run_id }}-${{ github.run_attempt }}
