@@ -236,7 +236,7 @@ def parse_revenue(html, ym):
         header = [re.sub(r"\s+", "", str(c[-1])) for c in table.columns]
         if "公司代號" not in header:
             continue
-        _check(f"月營收 {ym}", header, REV_HEADER)
+        _check(f"月營收 {ym}", header[:10], REV_HEADER[:10])  # 較早的月份沒有「備註」欄
         for row in table.itertuples(index=False):
             code = str(row[0]).strip()
             if re.fullmatch(r"\d{4}", code) and in_universe(code):
