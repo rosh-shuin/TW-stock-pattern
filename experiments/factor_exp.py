@@ -177,8 +177,12 @@ def revenue_arrays(grid):
     return out | {"fresh": fresh}
 
 
-def build(sets=("A", "B", "C")):
-    """回傳長表：基本母體的每一列（t, j），含特徵、目標與評估母體旗標。"""
+def build(sets=("A", "B", "C"), hold=HOLD, keep_base=False):
+    """回傳長表：基本母體的每一列（t, j），含特徵、目標與評估母體旗標。
+
+    hold：持有交易日數（t+1 開盤買、t+1+hold 開盤賣）；keep_base：保留基本母體全部列（評估母體以外的列目標為空）。
+    """
+    exit_ = ENTRY + hold
     started = time.time()
     panel = store.load_panel()
     grid = Grid(panel, store.load_disposals())
@@ -227,9 +231,9 @@ def build(sets=("A", "B", "C")):
     pres_back = np.vstack([np.zeros((LOOK, grid.S), dtype=bool), grid.present[:-LOOK]])
     base = grid.traded & pres_back & (seg_back == grid.seg) & (adv_val >= ADV_MIN) & (idx >= LOOK)
     fwd = lambda a, k, fill: np.vstack([a[k:], np.full((k, grid.S), fill, dtype=a.dtype)])  # noqa: E731
-    elig = (base & fwd(grid.traded, ENTRY, False) & fwd(grid.traded, EXIT, False)
-            & (fwd(grid.seg, EXIT, -2) == seg_back) & (idx + EXIT <= T - 1))
-    R = fwd(op, EXIT, np.nan) - fwd(op, ENTRY, np.nan)
+    elig = (base & fwd(grid.traded, ENTRY, False) & fwd(grid.traded, exit_, False)
+            & (fwd(grid.seg, exit_, -2) == seg_back) & (idx + exit_ <= T - 1))
+    R = fwd(op, exit_, np.nan) - fwd(op, ENTRY, np.nan)
     gap1 = fwd(op, ENTRY, np.nan) - P
     t_i, s_i = np.nonzero(base)
     rows = pd.DataFrame({"t": t_i.astype(np.int32), "j": s_i.astype(np.int32), "elig": elig[t_i, s_i],
@@ -241,6 +245,13 @@ def build(sets=("A", "B", "C")):
     g = pd.DataFrame({"t": t_i, "r5": f["r5"][t_i, s_i], "r20": f["r20"][t_i, s_i], "up": f["r1"][t_i, s_i] > 0})
     day = g.groupby("t").agg(mkt5=("r5", "mean"), mkt20=("r20", "mean"), disp5=("r5", "std"), breadth=("up", "mean"))
     rows = rows.join(day, on="t")
+    if keep_base:
+        y = rows.loc[rows["elig"]].groupby("t")["R"].rank(pct=True)
+        rows["y"] = np.float32(np.nan)
+        rows.loc[y.index, "y"] = y.astype(np.float32)
+        print(f"built {len(rows):,} base rows ({int(rows['elig'].sum()):,} with a {hold}-day target), "
+              f"{time.time() - started:.0f}s", flush=True)
+        return grid, rows
     rows = rows[rows["elig"]].reset_index(drop=True)
     rows["y"] = rows.groupby("t")["R"].rank(pct=True).astype(np.float32)
     rng = np.random.default_rng(SEED)
