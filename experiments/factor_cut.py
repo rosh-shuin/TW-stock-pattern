@@ -220,7 +220,8 @@ def strategies():
     return out
 
 
-def evaluate():
+def series_all():
+    """全部組合的每週超額報酬序列與摘要（evaluate 與 robust 共用）。"""
     started = time.time()
     grid = Grid(store.load_panel(), store.load_disposals())
     preds = {(s, h): pd.read_parquet(PRED / f"{s}_{h}.parquet") for s in SETS for h in HOLDS}
@@ -261,8 +262,13 @@ def evaluate():
                     f"{c}_hitweeks": float((x > 0).mean())}
             series[c].append(x)
         rows.append(row)
+    print(f"simulated {len(rows)} strategies over {len(window)} weeks, {time.time() - started:.0f}s", flush=True)
+    return grid, market, window, rows, series, preds, univ, bench
+
+
+def evaluate():
+    grid, market, window, rows, series, preds, univ, bench = series_all()
     grid_df = pd.DataFrame(rows)
-    print(f"simulated {len(grid_df)} strategies over {len(window)} weeks, {time.time() - started:.0f}s", flush=True)
     rng = np.random.default_rng(SEED)
     idx = bootstrap_index(len(window), rng)
     tests = {c: spa(np.column_stack(series[c]), idx) for c in COSTS}
@@ -379,14 +385,44 @@ def render(meta, tests, split, g):
     return "\n".join(lines) + "\n"
 
 
+def robust():
+    """穩健度檢查（看過主要結果後加做）：不同區塊長度與亂數種子下的 SPA／Reality Check，並存下每週序列。"""
+    grid, market, window, rows, series, _, _, _ = series_all()
+    out = []
+    for c in COSTS:
+        D = np.column_stack(series[c])
+        for block in (4, 6, 10):
+            for seed in (1, 2, 3):
+                r = spa(D, bootstrap_index(len(window), np.random.default_rng(seed), block=block))
+                out.append({"cost": c, "block": block, "seed": seed, "spa_p": r["spa_p"], "rc_p": r["rc_p"]})
+                print(out[-1], flush=True)
+    names = [f"{r['set']}_{r['hold']}_{r['floor'] // 1_000_000}_{r['q']}_{r['mult']}" for r in rows]
+    weekly = pd.concat([pd.DataFrame(np.column_stack(series[c]), columns=names).assign(cost=c, week=[market.dates[w] for w in window])
+                        for c in COSTS], ignore_index=True)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    weekly.to_parquet(RESULTS / "cut_weekly.parquet", index=False)
+    frame = pd.DataFrame(out)
+    lines = ["# 切點研究：檢定的穩健度（看過主要結果後加做）", "",
+             "同一批 702 種組合的每週超額報酬，改變平穩區塊自助法的平均區塊長度與亂數種子，各 2,000 次。", "",
+             "| 成本 | 區塊（週） | SPA p（種子 1／2／3） | Reality Check p（種子 1／2／3） |", "|---|---|---|---|"]
+    for (c, block), g in frame.groupby(["cost", "block"], sort=False):
+        lines.append(f"| {'主要 0.585%' if c == 'full' else '手續費三成'} | {block} | "
+                     + "／".join(f"{x:.3f}" for x in g["spa_p"]) + " | " + "／".join(f"{x:.3f}" for x in g["rc_p"]) + " |")
+    (RESULTS / "cut_robustness.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (RESULTS / "cut_robustness.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("\n".join(lines))
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["model", "evaluate"])
+    parser.add_argument("mode", choices=["model", "evaluate", "robust"])
     parser.add_argument("--set", choices=list(SETS), default="B")
     parser.add_argument("--hold", type=int, choices=list(HOLDS), default=5)
     args = parser.parse_args()
     if args.mode == "model":
         model(args.set, args.hold)
+    elif args.mode == "robust":
+        robust()
     else:
         evaluate()
 
