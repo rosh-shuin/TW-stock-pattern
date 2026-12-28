@@ -277,7 +277,7 @@ def evaluate():
         sec = newey_west(second[:, best])
         split[c] = {"best": best, "best_first_mean": float(first[:, best].mean()), "best_second": sec,
                     "top10_second_mean": float(second[:, top10].mean()),
-                    "spearman": float(pd.Series(first.mean(axis=0)).corr(pd.Series(second.mean(axis=0)), method="spearman")),
+                    "spearman": float(pd.Series(first.mean(axis=0)).rank().corr(pd.Series(second.mean(axis=0)).rank())),
                     "first_dates": [market.dates[window[0]], market.dates[window[half - 1]]],
                     "second_dates": [market.dates[window[half]], market.dates[window[-1]]]}
     check = None
