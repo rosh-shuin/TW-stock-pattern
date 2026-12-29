@@ -1,0 +1,128 @@
+[
+ {
+  "cost": "full",
+  "block": 10,
+  "seed": 1,
+  "spa_p": 0.015,
+  "rc_p": 0.111
+ },
+ {
+  "cost": "full",
+  "block": 10,
+  "seed": 2,
+  "spa_p": 0.0125,
+  "rc_p": 0.109
+ },
+ {
+  "cost": "full",
+  "block": 10,
+  "seed": 3,
+  "spa_p": 0.0165,
+  "rc_p": 0.1135
+ },
+ {
+  "cost": "full",
+  "block": 20,
+  "seed": 1,
+  "spa_p": 0.0165,
+  "rc_p": 0.0905
+ },
+ {
+  "cost": "full",
+  "block": 20,
+  "seed": 2,
+  "spa_p": 0.0095,
+  "rc_p": 0.0965
+ },
+ {
+  "cost": "full",
+  "block": 20,
+  "seed": 3,
+  "spa_p": 0.013,
+  "rc_p": 0.1055
+ },
+ {
+  "cost": "full",
+  "block": 40,
+  "seed": 1,
+  "spa_p": 0.012,
+  "rc_p": 0.103
+ },
+ {
+  "cost": "full",
+  "block": 40,
+  "seed": 2,
+  "spa_p": 0.01,
+  "rc_p": 0.097
+ },
+ {
+  "cost": "full",
+  "block": 40,
+  "seed": 3,
+  "spa_p": 0.014,
+  "rc_p": 0.1005
+ },
+ {
+  "cost": "discount",
+  "block": 10,
+  "seed": 1,
+  "spa_p": 0.001,
+  "rc_p": 0.0045
+ },
+ {
+  "cost": "discount",
+  "block": 10,
+  "seed": 2,
+  "spa_p": 0.003,
+  "rc_p": 0.0065
+ },
+ {
+  "cost": "discount",
+  "block": 10,
+  "seed": 3,
+  "spa_p": 0.0025,
+  "rc_p": 0.004
+ },
+ {
+  "cost": "discount",
+  "block": 20,
+  "seed": 1,
+  "spa_p": 0.0015,
+  "rc_p": 0.0065
+ },
+ {
+  "cost": "discount",
+  "block": 20,
+  "seed": 2,
+  "spa_p": 0.0005,
+  "rc_p": 0.004
+ },
+ {
+  "cost": "discount",
+  "block": 20,
+  "seed": 3,
+  "spa_p": 0.0005,
+  "rc_p": 0.0105
+ },
+ {
+  "cost": "discount",
+  "block": 40,
+  "seed": 1,
+  "spa_p": 0.0015,
+  "rc_p": 0.0085
+ },
+ {
+  "cost": "discount",
+  "block": 40,
+  "seed": 2,
+  "spa_p": 0.0,
+  "rc_p": 0.0065
+ },
+ {
+  "cost": "discount",
+  "block": 40,
+  "seed": 3,
+  "spa_p": 0.0015,
+  "rc_p": 0.011
+ }
+]
